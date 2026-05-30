@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Currículum Profesional | Operario / Almacén / Manufactura</title>
+  <style>
+    /* ========== style.css - Hoja de estilos principal ========== */
+    /* Incluye sistema de temas claro/oscuro y diseño responsive */
+
+    /* ========== VARIABLES CSS (temas) ========== */
+    :root {
+      /* Tema claro (por defecto) */
+      --bg-body: #e2e8f0;
+      --card-bg: #ffffff;
+      --text-primary: #0a1c2f;
+      --text-secondary: #1e3a2f;
+      --border-accent: #2c7a4d;
+      --accent-light: #52b788;
+      --accent-bg-soft: #f4f9f4;
+      --chip-bg: #eef2ee;
+      --chip-border: #cce3cf;
+      --chip-text: #1c4d2d;
+      --info-row-bg: #fafef7;
+      --info-border: #deecdb;
+      --job-date-bg: #ecfdf3;
+      --job-date-text: #5c6e63;
+      --skill-alt-bg: #e7f0e3;
+      --hr-color: #e2e8e7;
+      --badge-border: #9bc2a0;
+      --soft-yellow: #FEFCE8;
+      --soft-green-box: #F5F9F0;
+      --profile-border: #d0e2cf;
+      --footer-text: #6f8f72;
+      --shadow-color: rgba(0, 0, 0, 0.15);
+    }
+
+    body.dark {
+      /* Tema oscuro */
+      --bg-body: #121212;
+      --card-bg: #1e2a24;
+      --text-primary: #e6eddf;
+      --text-secondary: #cfe8cf;
+      --border-accent: #6fbf4c;
+      --accent-light: #8bcb7a;
+      --accent-bg-soft: #2a3a2c;
+      --chip-bg: #2a3a2c;
+      --chip-border: #4e6b49;
+      --chip-text: #d0e6c4;
+      --info-row-bg: #232f24;
+      --info-border: #3e5540;
+      --job-date-bg: #2c3e2a;
+      --job-date-text: #bdd4ae;
+      --skill-alt-bg: #2e4430;
+      --hr-color: #3a4e3a;
+      --badge-border: #658c5e;
+      --soft-yellow: #3a3f28;
+      --soft-green-box: #2a3d2a;
+      --profile-border: #3c5e3a;
+      --footer-text: #9cb592;
+      --shadow-color: rgba(0, 0, 0, 0.4);
+    }
+
+    /* ========== RESET & BASE ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg-body);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.45;
+      padding: 2rem 1rem;
+      transition: background 0.25s ease, color 0.2s ease;
+      color: var(--text-primary);
+    }
+
+    /* ========== TARJETA PRINCIPAL (HOJA) ========== */
+    .resume-card {
+      max-width: 1050px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 0 20px 35px -12px var(--shadow-color);
+      overflow: hidden;
+      transition: background 0.25s ease, box-shadow 0.2s;
+    }
+
+    .resume-inner {
+      padding: 2rem 2rem 2.2rem 2rem;
+    }
+
+    /* ========== ENCABEZADO ========== */
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      border-bottom: 3px solid var(--border-accent);
+      padding-bottom: 0.6rem;
+    }
+
+    .header-area h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text-secondary);
+      margin-bottom: 0.3rem;
+    }
+
+    .header-area .sub {
+      color: var(--accent-light);
+      font-weight: 500;
+      font-size: 1rem;
+      border-left: 3px solid var(--border-accent);
+      padding-left: 0.8rem;
+      margin-top: 0.2rem;
+    }
+
+    /* ========== BOTÓN TEMA (CLARO/OSCURO) ========== */
+    .theme-toggle {
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      border-radius: 60px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+      color: var(--chip-text);
+      backdrop-filter: blur(2px);
+    }
+
+    .theme-toggle:hover {
+      background: var(--border-accent);
+      color: white;
+      border-color: var(--border-accent);
+    }
+
+    /* ========== LAYOUT 2 COLUMNAS ========== */
+    .two-columns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .left-col {
+      flex: 1.2;
+      min-width: 240px;
+    }
+
+    .right-col {
+      flex: 2;
+      min-width: 260px;
+    }
+
+    /* ========== SECCIONES ========== */
+    .section {
+      margin-bottom: 1.8rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--border-accent);
+      border-left: 4px solid var(--border-accent);
+      padding-left: 0.75rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--card-bg), transparent);
+    }
+
+    /* ========== PERFIL PROFESIONAL ========== */
+    .profile-text {
+      background: var(--accent-bg-soft);
+      padding: 1rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+      margin-bottom: 1.4rem;
+      border: 1px solid var(--profile-border);
+    }
+
+    /* ========== EXPERIENCIA LABORAL ========== */
+    .job-item {
+      margin-bottom: 1.6rem;
+    }
+
+    .job-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+    }
+
+    .job-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+    }
+
+    .company {
+      font-weight: 600;
+      color: var(--accent-light);
+      font-size: 0.9rem;
+    }
+
+    .date {
+      font-size: 0.8rem;
+      color: var(--job-date-text);
+      background: var(--job-date-bg);
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+    }
+
+    .job-duties {
+      list-style: none;
+      margin-top: 0.5rem;
+      padding-left: 0.2rem;
+    }
+
+    .job-duties li {
+      font-size: 0.88rem;
+      margin-bottom: 0.45rem;
+      padding-left: 1.2rem;
+      position: relative;
+      color: var(--text-primary);
+    }
+
+    .job-duties li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--border-accent);
+      font-weight: 600;
+    }
+
+    /* ========== HABILIDADES (CHIPS) ========== */
+    .skills-badge {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .skill-chip {
+      background: var(--chip-bg);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--chip-text);
+      border: 1px solid var(--chip-border);
+      transition: 0.1s;
+    }
+
+    /* ========== EDUCACIÓN ========== */
+    .edu-item {
+      margin-bottom: 1rem;
+      border-left: 2px solid var(--border-accent);
+      padding-left: 1rem;
+    }
+
+    .edu-degree {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .edu-institution {
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--accent-light);
+    }
+
+    .edu-date {
+      font-size: 0.75rem;
+      color: var(--job-date-text);
+      margin-top: 0.2rem;
+    }
+
+    /* ========== DISPONIBILIDAD ========== */
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      background: var(--info-row-bg);
+      padding: 1rem;
+      border-radius: 18px;
+      margin-top: 0.5rem;
+      border: 1px solid var(--info-border);
+    }
+
+    .info-block {
+      flex: 1;
+    }
+
+    .info-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      color: var(--border-accent);
+    }
+
+    .info-value {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+      color: var(--text-secondary);
+    }
+
+    /* ========== ASPIRACIONES ========== */
+    .aspirations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.6rem;
+    }
+
+    .asp-badge {
+      background: var(--card-bg);
+      border-radius: 32px;
+      padding: 0.25rem 1rem;
+      border: 1px solid var(--badge-border);
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--border-accent);
+    }
+
+    /* ========== EXTRAS ========== */
+    hr {
+      margin: 0.8rem 0;
+      border: 0;
+      height: 1px;
+      background: var(--hr-color);
+    }
+
+    .extra-tag {
+      font-size: 0.75rem;
+      background: var(--chip-bg);
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      margin-top: 0.25rem;
+      color: var(--chip-text);
+    }
+
+    .info-box-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .info-card-mini {
+      background: var(--soft-green-box);
+      border-radius: 16px;
+      padding: 0.8rem 1rem;
+      flex: 1;
+      color: var(--text-primary);
+    }
+
+    .yellow-note {
+      margin-top: 0.8rem;
+      background: var(--soft-yellow);
+      border-radius: 14px;
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      border-left: 3px solid var(--border-accent);
+      color: var(--text-primary);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 700px) {
+      .resume-inner {
+        padding: 1.5rem;
+      }
+      
+      .job-header {
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+      
+      .info-row {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      
+      .header-flex {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="resume-card">
+  <div class="resume-inner">
+    <div class="header-flex">
+      <div class="header-area">
+        <h1>Perfil Profesional</h1>
+        <div class="sub">Operario de Producción · Ayudante de Almacén · Asistente de Fábrica</div>
+      </div>
+      <button class="theme-toggle" id="darkModeToggle" aria-label="Cambiar modo claro/oscuro">🌓 Modo oscuro/claro</button>
+    </div>
+
+    <div class="two-columns">
+      <!-- COLUMNA IZQUIERDA -->
+      <div class="left-col">
+        <div class="section">
+          <div class="section-title">Sobre mí</div>
+          <div class="profile-text">
+            Persona dedicada y con gran capacidad de aprendizaje, con 11 meses de experiencia en atención al cliente en call center. Busco oportunidades en el sector industrial, de almacén o manufactura donde pueda aplicar mis habilidades de organización, trabajo en equipo y seguimiento de procedimientos. Soy una persona responsable, con buena disposición para aprender nuevas tareas y adaptarme a diferentes entornos laborales.
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Habilidades clave</div>
+          <div class="skills-badge">
+            <span class="skill-chip">Trabajo en Equipo</span>
+            <span class="skill-chip">Atención al Detalle</span>
+            <span class="skill-chip">Organización</span>
+            <span class="skill-chip">Adaptabilidad</span>
+            <span class="skill-chip">Aprendizaje Rápido</span>
+            <span class="skill-chip">Responsabilidad</span>
+            <span class="skill-chip">Manejo de Tiempo</span>
+            <span class="skill-chip">Fuerza Física</span>
+          </div>
+          <div class="extra-tag" style="margin-top: 12px;">✔ Inventario básico · Control de existencias · Manejo de caja</div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Formación académica</div>
+          <div class="edu-item">
+            <div class="edu-degree">Bachillerato</div>
+            <div class="edu-institution">UNIVER</div>
+            <div class="edu-date">Graduación: 2022</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-degree">Ingeniería en Sistemas</div>
+            <div class="edu-institution">Universidad UTEG</div>
+            <div class="edu-date">En curso · Actualidad</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Disponibilidad</div>
+          <div class="info-row" style="background: var(--info-row-bg); padding: 0.8rem;">
+            <div class="info-block">
+              <div class="info-label">Jornada</div>
+              <div class="info-value">Tiempo Completo</div>
+            </div>
+            <div class="info-block">
+              <div class="info-label">Turnos</div>
+              <div class="info-value">Matutinos y nocturnos</div>
+            </div>
+            <div class="info-block">
+              <div class="info-label">Incorporación</div>
+              <div class="info-value">Inmediata</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Interés profesional</div>
+          <div class="aspirations">
+            <span class="asp-badge">Operario de Producción</span>
+            <span class="asp-badge">Ayudante de Almacén</span>
+            <span class="asp-badge">Asistente de Fábrica</span>
+          </div>
+          <div style="margin-top: 12px; font-size:0.8rem; color: var(--accent-light);">
+            💼 Motivado para crecer en sector industrial, manufactura y logística.
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: EXPERIENCIA + COMPETENCIAS -->
+      <div class="right-col">
+        <div class="section">
+          <div class="section-title">Experiencia laboral</div>
+
+          <div class="job-item">
+            <div class="job-header">
+              <div>
+                <span class="job-title">Agente de Call Center</span>
+                <span class="company"> · Soluciones Telefónicas de Occidente S. de R.L. de C.V.</span>
+              </div>
+              <div class="date">marzo 2024 - febrero 2025</div>
+            </div>
+            <ul class="job-duties">
+              <li>Atención a clientes vía telefónica y resolución de consultas básicas.</li>
+              <li>Manejo de sistema de gestión de incidencias y registro de información.</li>
+              <li>Trabajo en equipo para cumplir con los objetivos del departamento.</li>
+              <li>Seguimiento de protocolos establecidos para el manejo de llamadas.</li>
+            </ul>
+          </div>
+
+          <div class="job-item">
+            <div class="job-header">
+              <div>
+                <span class="job-title">Mesero / Ayudante general</span>
+                <span class="company"> · Restaurante Moros 25</span>
+              </div>
+              <div class="date">febrero 2025 - julio 2025</div>
+            </div>
+            <ul class="job-duties">
+              <li>Apoyo en labores de organización y limpieza del establecimiento.</li>
+              <li>Manejo de inventario básico y control de existencias.</li>
+              <li>Atención al cliente y manejo de caja registradora.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Aptitudes para almacén / manufactura</div>
+          <div class="info-box-flex">
+            <div class="info-card-mini">
+              <span style="font-weight:700;">✅ Organización</span><br>
+              <span style="font-size:0.85rem;">Capacidad para mantener espacios de trabajo ordenados y seguimiento de procedimientos.</span>
+            </div>
+            <div class="info-card-mini">
+              <span style="font-weight:700;">🏋️ Fuerza Física & resistencia</span><br>
+              <span style="font-size:0.85rem;">Disposición para tareas de carga, movimiento de productos y ritmo productivo.</span>
+            </div>
+          </div>
+          <div class="yellow-note">
+            <strong>✔ Adaptabilidad a turnos rotativos</strong> — disponibilidad para horarios matutinos, nocturnos y fines de semana según requiera la operación.
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Competencias transversales</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+            <span class="skill-chip" style="background: var(--skill-alt-bg);">⚙️ Seguimiento de protocolos</span>
+            <span class="skill-chip" style="background: var(--skill-alt-bg);">📋 Control de inventario</span>
+            <span class="skill-chip" style="background: var(--skill-alt-bg);">🤝 Trabajo colaborativo</span>
+            <span class="skill-chip" style="background: var(--skill-alt-bg);">⏱️ Manejo de tiempos</span>
+            <span class="skill-chip" style="background: var(--skill-alt-bg);">📊 Registro de información</span>
+          </div>
+        </div>
+
+        <hr>
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.3rem;">
+          <div style="font-size:0.8rem; color: var(--accent-light);">
+            <span>📘 Ingeniería en Sistemas (en curso) · UTEG</span>
+          </div>
+          <div style="font-size:0.8rem; background: var(--chip-bg); padding: 0.2rem 0.9rem; border-radius: 30px; color: var(--chip-text);">
+            🚀 Incorporación inmediata
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 2rem; border-top: 1px solid var(--hr-color); padding-top: 1rem; font-size: 0.7rem; text-align: center; color: var(--footer-text);">
+      Disponibilidad tiempo completo · Turnos matutinos y nocturnos · Adaptable a entornos industriales y almacenes
+    </div>
+  </div>
+</div>
+
+<script>
+  // ========== CONFIGURACIÓN DE TEMAS DESDE jason.json (EMBEBIDO) ==========
+  // Los datos del archivo jason.json se integran directamente en el script
+  const themeConfig = {
+    "themes": {
+      "light": {
+        "--bg-body": "#e2e8f0",
+        "--card-bg": "#ffffff",
+        "--text-primary": "#0a1c2f",
+        "--text-secondary": "#1e3a2f",
+        "--border-accent": "#2c7a4d",
+        "--accent-light": "#52b788",
+        "--accent-bg-soft": "#f4f9f4",
+        "--chip-bg": "#eef2ee",
+        "--chip-border": "#cce3cf",
+        "--chip-text": "#1c4d2d",
+        "--info-row-bg": "#fafef7",
+        "--info-border": "#deecdb",
+        "--job-date-bg": "#ecfdf3",
+        "--job-date-text": "#5c6e63",
+        "--skill-alt-bg": "#e7f0e3",
+        "--hr-color": "#e2e8e7",
+        "--badge-border": "#9bc2a0",
+        "--soft-yellow": "#FEFCE8",
+        "--soft-green-box": "#F5F9F0",
+        "--profile-border": "#d0e2cf",
+        "--footer-text": "#6f8f72",
+        "--shadow-color": "rgba(0, 0, 0, 0.15)"
+      },
+      "dark": {
+        "--bg-body": "#121212",
+        "--card-bg": "#1e2a24",
+        "--text-primary": "#e6eddf",
+        "--text-secondary": "#cfe8cf",
+        "--border-accent": "#6fbf4c",
+        "--accent-light": "#8bcb7a",
+        "--accent-bg-soft": "#2a3a2c",
+        "--chip-bg": "#2a3a2c",
+        "--chip-border": "#4e6b49",
+        "--chip-text": "#d0e6c4",
+        "--info-row-bg": "#232f24",
+        "--info-border": "#3e5540",
+        "--job-date-bg": "#2c3e2a",
+        "--job-date-text": "#bdd4ae",
+        "--skill-alt-bg": "#2e4430",
+        "--hr-color": "#3a4e3a",
+        "--badge-border": "#658c5e",
+        "--soft-yellow": "#3a3f28",
+        "--soft-green-box": "#2a3d2a",
+        "--profile-border": "#3c5e3a",
+        "--footer-text": "#9cb592",
+        "--shadow-color": "rgba(0, 0, 0, 0.4)"
+      }
+    }
+  };
+
+  // Función para aplicar las variables CSS de un tema específico (light/dark)
+  function applyThemeVariables(themeMode) {
+    if (!themeConfig.themes || !themeConfig.themes[themeMode]) return;
+    const themeVars = themeConfig.themes[themeMode];
+    const root = document.documentElement;
+    // Recorrer cada variable personalizada y asignarla al :root
+    for (const [prop, value] of Object.entries(themeVars)) {
+      root.style.setProperty(prop, value);
+    }
+  }
+
+  // Función para establecer el tema (modo oscuro o claro) gestionando clase y variables
+  function setTheme(themeMode) {
+    const body = document.body;
+    const toggleBtn = document.getElementById('darkModeToggle');
+    
+    if (themeMode === 'dark') {
+      body.classList.add('dark');
+      if (toggleBtn) toggleBtn.innerHTML = '☀️ Modo claro';
+    } else {
+      body.classList.remove('dark');
+      if (toggleBtn) toggleBtn.innerHTML = '🌙 Modo oscuro';
+    }
+    
+    // Aplicar las variables específicas del tema desde la configuración JSON embebida
+    applyThemeVariables(themeMode);
+    
+    // Guardar preferencia en localStorage
+    localStorage.setItem('cv-theme-preference', themeMode);
+  }
+
+  // Inicializar el tema según preferencia guardada o sistema
+  function initTheme() {
+    const savedTheme = localStorage.getItem('cv-theme-preference');
+    let initialTheme = 'light';
+    
+    if (savedTheme && (savedTheme === 'dark' || savedTheme === 'light')) {
+      initialTheme = savedTheme;
+    } else {
+      // Verificar preferencia del sistema
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        initialTheme = 'dark';
+      }
+    }
+    
+    setTheme(initialTheme);
+  }
+
+  // Configurar evento del botón toggle
+  function setupToggleButton() {
+    const toggleBtn = document.getElementById('darkModeToggle');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const isDark = document.body.classList.contains('dark');
+        const newTheme = isDark ? 'light' : 'dark';
+        setTheme(newTheme);
+      });
+    }
+  }
+
+  // Escuchar cambios en la preferencia del sistema (opcional)
+  function watchSystemPreference() {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleChange = (e) => {
+      // Solo si no hay preferencia guardada, se podría cambiar automáticamente, pero respetamos guardado.
+      // Para mejor UX, no sobreescribimos si el usuario ya eligió manualmente.
+      // Sin embargo, podemos permitir que si no hay interacción manual previa? Mejor solo si no hay storage.
+      // Para no interferir con la elección del usuario, solo aplicamos si no hay clave en localStorage.
+      if (!localStorage.getItem('cv-theme-preference')) {
+        const newTheme = e.matches ? 'dark' : 'light';
+        setTheme(newTheme);
+      }
+    };
+    mediaQuery.addEventListener('change', handleChange);
+  }
+
+  // Ejecutar inicialización completa
+  initTheme();
+  setupToggleButton();
+  watchSystemPreference();
+</script>
+</body>
+</html>
